@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Stock Analyzer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Real Life Stock Analyzer</h1>
+
+        <form method="POST" action="/">
+            <input type="text" name="symbol" placeholder="Enter stock symbol like AAPL" required>
+            <button type="submit">Search</button>
+        </form>
+
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
+
+        {% if data %}
+            <div class="result-box">
+                <h2>{{ data.symbol }}</h2>
+                <p><strong>Current Price (USD):</strong> {{ data.price_usd }}</p>
+                <p><strong>Current Price (INR):</strong> {{ data.price_inr }}</p>
+                <a class="graph-link" href="{{ url_for('graph', symbol=data.symbol) }}">View Graph</a>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
